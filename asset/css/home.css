@@ -56,9 +56,12 @@ h1 {
 .subtitle_date {
   font-size: 14px;
   color: var(--text2);
+}
+.author_name {
+  font-size: 14px;
+  color: var(--text2);
   margin-bottom: 48px;
 }
-
 /* ── Entry Cards ── */
 .cards {
   display: flex;
@@ -189,4 +192,88 @@ h1 {
   background: linear-gradient(135deg, rgba(251, 113, 133, 0.15), rgba(251, 113, 133, 0.05));
   color: #fb7185;
   border: 1px solid rgba(251, 113, 133, 0.2);
+}
+.card-icon.log {
+  font-size: 15px;
+  background: linear-gradient(135deg, rgba(148, 163, 184, 0.15), rgba(148, 163, 184, 0.05));
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+/* ── 更新日誌 ── */
+.changelog {
+  list-style: none;
+  text-align: left;
+  border-left: 2px solid var(--border);
+  margin-left: 6px;
+}
+.log-ver {
+  position: relative;
+  padding: 0 0 28px 22px;
+}
+.log-ver::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.log-ver:first-child::before {
+  background: var(--accent);
+}
+.log-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.log-num {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+}
+.log-head time {
+  font-size: 13px;
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+}
+.log-title {
+  margin: 2px 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.log-ver ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.log-ver ul li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text2);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.log-type {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: var(--accent);
+  background: rgba(96, 165, 250, 0.1);
+}
+.log-type.add { color: var(--green); background: rgba(52, 211, 153, 0.1); }
+.log-type.fix { color: var(--red); background: rgba(251, 113, 133, 0.1); }
+.log-empty {
+  padding-left: 22px;
+  font-size: 14px;
+  color: var(--text2);
 }

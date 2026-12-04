@@ -45,6 +45,8 @@
   - 支援深色模式
 - **資料庫**：問答題，在每題下方寫答案，按「對答案」就在下方顯示參考答案；也可一次全部對答案。不計分，作答內容自動存在瀏覽器。
 
+- **更新日誌**：首頁「更新日誌」依版本列出每次新增、改進、修正的內容。
+
 ## 本機執行
 
 頁面會用 `fetch` 讀取 JSON 題庫，直接雙擊 HTML 檔會被瀏覽器擋下，請在專案根目錄開一個本地伺服器：
@@ -58,7 +60,7 @@ python3 -m http.server
 ## 目錄結構
 
 ```
-index.html                 首頁：選擇年級 → 選擇科目（#y1 大一、#y2 大二、#y2-web／#y2-db／#y2-wlan 大二各科目的考試列表、#pmr PMR考試）
+index.html                 首頁：選擇年級 → 選擇科目（#y1 大一、#y2 大二、#y2-web／#y2-db／#y2-wlan 大二各科目的考試列表、#pmr PMR考試、#changelog 更新日誌）
 page/
   mis/mis_testing.html     大一 MIS 測驗
   enlish/                  大一英文測驗（3 份）
@@ -69,7 +71,7 @@ page/
 asset/
   css/                     global（共用配色）、home、style（MIS）、en（英文）、web1、essay（問答題）
   js/                      題庫載入與各測驗邏輯（choice_quiz 選擇題全題測驗、essay_quiz 問答題）
-  data/                    題庫 JSON（qa01～08、en_v2_words、web1、db_mid0102、wlan_ch2／ch2_1／ch3、pmr_20261201／20261204）
+  data/                    題庫 JSON（qa01～08、en_v2_words、web1、db_mid0102、wlan_ch2／ch2_1／ch3、pmr_20261201／20261204、changelog 更新日誌）
   files/                   MIS 題庫原始文字檔
 md/                        原始題目（Markdown），轉成 asset/data/ 的題庫
   web程式設計/             Web 程式設計(一) 期中考
@@ -117,9 +119,16 @@ list/                      MIS 第 9～16 章選擇題筆記
 2. 複製 `page/pmr/pmr_20261201.html` 為 `page/pmr/pmr_YYYYMMDD.html`，改掉 `<title>`、`<h1>`，以及 `<script>` 上的 `data-src` 與 `data-store`（例如 `pmr_YYYYMMDD_quiz_v1`）。
 3. 在 `index.html` 的 `#view-pmr` 加一張 `.card`，並更新首頁 PMR 卡片上的回數。
 
-## 版本
+## 版本與更新日誌
 
-首頁的版本號與更新日期寫在 `index.html` 的 `.subtitle_version`、`.subtitle_date`，新增考試時一併更新。目前為 v1.3.0（2026/12/04：新增 PMR考試、重新開放大二資料庫考試）。
+每次更新都記在 `asset/data/changelog.json`，新版本加在 `changelog` 陣列**最前面**。首頁的版本號與更新日期會自動讀最新一筆，不用再改 `index.html`。
+
+```json
+{ "version": "1.3.0", "date": "2026-12-04", "title": "新增 PMR考試、更新日誌",
+  "items": [{ "type": "新增", "text": "首頁新增「PMR考試」…" }] }
+```
+
+`type` 可用「新增」「改進」「修正」，會顯示成不同顏色的標籤。
 
 ## 部署
 
