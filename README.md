@@ -71,7 +71,11 @@ asset/
   js/                      題庫載入與各測驗邏輯（choice_quiz 選擇題全題測驗、essay_quiz 問答題）
   data/                    題庫 JSON（qa01～08、en_v2_words、web1、db_mid0102、wlan_ch2／ch2_1／ch3、pmr_20261201／20261204）
   files/                   MIS 題庫原始文字檔
-md/                        Web 程式設計(一)、資料庫、無線網路、PMR 的原始題目（Markdown）
+md/                        原始題目（Markdown），轉成 asset/data/ 的題庫
+  web程式設計/             Web 程式設計(一) 期中考
+  資料庫_期中0102.md       資料庫 期中考
+   無線區域及個人網路/期中考/  無線網路第 2、2.1、3 章（資料夾名稱開頭有一個空格）
+  PMR/                     PMR 考題 20261201、20261204
 list/                      MIS 第 9～16 章選擇題筆記
 ```
 
@@ -83,7 +87,7 @@ list/                      MIS 第 9～16 章選擇題筆記
 { "q": "下列何者是資訊的特性重點？", "a": ["有用的", "原始的", "全部皆非", "未經整理"], "correct": 0 }
 ```
 
-**選擇題全題測驗**（`web1.json`、`wlan_*.json`，由 `asset/js/choice_quiz.js` 顯示）：`key` 為答案字母，複選題寫多個字母；`alt` 是也算對的答案、`note` 是交卷後顯示的補充、`tip` 是題目旁的提示標籤、`topic` 是主題標籤。文字中用反引號包住的部分會顯示為程式碼，題目文字中的換行會照樣顯示。新增一份考試只要準備 JSON，並複製 `page/y2/web1.html`，改掉 `<script>` 上的 `data-src`（題庫路徑，可用逗號合併多個題庫）與 `data-store`（作答存檔名稱）。
+**選擇題全題測驗**（`web1.json`、`wlan_*.json`、`pmr_*.json`，由 `asset/js/choice_quiz.js` 顯示）：`key` 為答案字母，複選題寫多個字母（題目文字可加「（複選）」，顯示時會改成標籤）；`alt` 是也算對的答案、`note` 是交卷後顯示的補充、`tip` 是題目旁的提示標籤、`topic` 是主題標籤。文字中用反引號包住的部分會顯示為程式碼，題目文字中的換行會照樣顯示。新增一份考試只要準備 JSON，並複製 `page/y2/web1.html`，改掉 `<script>` 上的 `data-src`（題庫路徑，可用逗號合併多個題庫）與 `data-store`（作答存檔名稱）。
 
 ```json
 { "q": "要定義常數 ABC，且其值為 10，應使用下列何種方式？",
@@ -106,6 +110,16 @@ list/                      MIS 第 9～16 章選擇題筆記
 2. 在 `index.html` 對應的區塊加入一張 `.card` 連到新頁面：大一放在 `#view-y1`；大二是「科目 → 考試」兩層，新的章節考題加在該科目的列表（`#view-y2-web`、`#view-y2-db`、`#view-y2-wlan`）。
 3. 測驗頁的返回連結指向所屬的列表，例如 `../../index.html#y2-db`。
 4. 大二要新增科目時，在 `#view-y2` 加一張連到 `#y2-xxx` 的卡片，新增一個 `view-y2-xxx` 區塊，並在 `index.html` 底部的 `views` 加上這個 hash。
+
+### 新增一回 PMR 考題
+
+1. 原稿放進 `md/PMR/`，轉成 `asset/data/pmr_YYYYMMDD.json`（選擇題全題測驗格式）。排序題、配對題請改寫成四選一，並加上 `tip`（例如 `"排序題"`）；原稿正解若集中在同一個字母，記得打亂選項順序。
+2. 複製 `page/pmr/pmr_20261201.html` 為 `page/pmr/pmr_YYYYMMDD.html`，改掉 `<title>`、`<h1>`，以及 `<script>` 上的 `data-src` 與 `data-store`（例如 `pmr_YYYYMMDD_quiz_v1`）。
+3. 在 `index.html` 的 `#view-pmr` 加一張 `.card`，並更新首頁 PMR 卡片上的回數。
+
+## 版本
+
+首頁的版本號與更新日期寫在 `index.html` 的 `.subtitle_version`、`.subtitle_date`，新增考試時一併更新。目前為 v1.3.0（2026/12/04：新增 PMR考試、重新開放大二資料庫考試）。
 
 ## 部署
 
