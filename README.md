@@ -21,7 +21,7 @@
 |---|---|---|
 | Web 程式設計(一) | 期中考選擇題 121 題（單選 103、複選 18） | 全部題目必考 |
 | 資料庫（CH01 & 02） | 期中考問答題 7 題（第 5 題含 a～g 小題） | 寫完逐題對答案，不計分 |
-| 無線區域及個人網路 | 第 2 章 49 題、第 2.1 章 34 題、第 3 章 53 題，共 136 題 | 分章或全部章節，題目全部必考 |
+| 無線區域及個人網路 | 期中考：第 2 章 49 題、第 2.1 章 34 題、第 3 章 53 題，共 136 題；期末考：準備中 | 分章或全部章節，題目全部必考 |
 
 ### PMR考試
 
@@ -60,13 +60,13 @@ python3 -m http.server
 ## 目錄結構
 
 ```
-index.html                 首頁：選擇年級 → 選擇科目（#y1 大一、#y2 大二、#y2-web／#y2-db／#y2-wlan 大二各科目的考試列表、#pmr PMR考試、#changelog 更新日誌）
+index.html                 首頁：選擇年級 → 選擇科目（#y1 大一、#y2 大二、#y2-web／#y2-db／#y2-wlan 大二各科目的考試列表（#y2-wlan 再分 #y2-wlan-mid 期中考、#y2-wlan-final 期末考）、#pmr PMR考試、#changelog 更新日誌）
 page/
   mis/mis_testing.html     大一 MIS 測驗
   enlish/                  大一英文測驗（3 份）
   y2/web1.html             大二 Web 程式設計(一)
   y2/db_mid0102.html       大二 資料庫 期中考（問答題）
-  y2/wlan_*.html           大二 無線區域及個人網路（ch2、ch2_1、ch3、all）
+  y2/wlan_*.html           大二 無線區域及個人網路 期中考（ch2、ch2_1、ch3、all）
   pmr/pmr_*.html           PMR考試（20261201、20261204）
 asset/
   css/                     global（共用配色）、home、style（MIS）、en（英文）、web1、essay（問答題）
@@ -109,7 +109,7 @@ list/                      MIS 第 9～16 章選擇題筆記
 ## 新增科目
 
 1. 把題庫放進 `asset/data/`，測驗頁放進 `page/`（大二放在 `page/y2/`）。
-2. 在 `index.html` 對應的區塊加入一張 `.card` 連到新頁面：大一放在 `#view-y1`；大二是「科目 → 考試」兩層，新的章節考題加在該科目的列表（`#view-y2-web`、`#view-y2-db`、`#view-y2-wlan`）。
+2. 在 `index.html` 對應的區塊加入一張 `.card` 連到新頁面：大一放在 `#view-y1`；大二是「科目 → 考試」兩層，新的章節考題加在該科目的列表（`#view-y2-web`、`#view-y2-db`）；無線網路再分期中、期末，考題加在 `#view-y2-wlan-mid` 或 `#view-y2-wlan-final`（期末考目前是「準備中」的空白區塊，有題目後換成 `.cards`）。
 3. 測驗頁的返回連結指向所屬的列表，例如 `../../index.html#y2-db`。
 4. 大二要新增科目時，在 `#view-y2` 加一張連到 `#y2-xxx` 的卡片，新增一個 `view-y2-xxx` 區塊，並在 `index.html` 底部的 `views` 加上這個 hash。
 
