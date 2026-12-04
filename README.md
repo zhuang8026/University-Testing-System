@@ -21,7 +21,7 @@
 |---|---|---|
 | Web 程式設計(一) | 期中考選擇題 121 題（單選 103、複選 18） | 全部題目必考 |
 | 資料庫（CH01 & 02） | 期中考問答題 7 題（第 5 題含 a～g 小題） | 寫完逐題對答案，不計分 |
-| 無線區域及個人網路 | 期中考：第 2 章 49 題、第 2.1 章 34 題、第 3 章 53 題，共 136 題；期末考：準備中 | 分章或全部章節，題目全部必考 |
+| 無線區域及個人網路 | 期中考：第 2 章 49 題、第 2.1 章 34 題、第 3 章 53 題，共 136 題；期末考：第 7 章 37 題、第 8 章 28 題，共 65 題 | 期中考可分章或全部章節，期末考分章；題目全部必考 |
 
 ### PMR考試
 
@@ -66,17 +66,18 @@ page/
   enlish/                  大一英文測驗（3 份）
   y2/web1.html             大二 Web 程式設計(一)
   y2/db_mid0102.html       大二 資料庫 期中考（問答題）
-  y2/wlan_*.html           大二 無線區域及個人網路 期中考（ch2、ch2_1、ch3、all）
+  y2/wlan_*.html           大二 無線區域及個人網路 期中考（ch2、ch2_1、ch3、all）、期末考（ch7、ch8）
   pmr/pmr_*.html           PMR考試（20261201、20261204）
 asset/
   css/                     global（共用配色）、home、style（MIS）、en（英文）、web1、essay（問答題）
   js/                      題庫載入與各測驗邏輯（choice_quiz 選擇題全題測驗、essay_quiz 問答題）
-  data/                    題庫 JSON（qa01～08、en_v2_words、web1、db_mid0102、wlan_ch2／ch2_1／ch3、pmr_20261201／20261204、changelog 更新日誌）
+  data/                    題庫 JSON（qa01～08、en_v2_words、web1、db_mid0102、wlan_ch2／ch2_1／ch3／ch7／ch8、pmr_20261201／20261204、changelog 更新日誌）
   files/                   MIS 題庫原始文字檔
 md/                        原始題目（Markdown），轉成 asset/data/ 的題庫
   web程式設計/             Web 程式設計(一) 期中考
   資料庫_期中0102.md       資料庫 期中考
    無線區域及個人網路/期中考/  無線網路第 2、2.1、3 章（資料夾名稱開頭有一個空格）
+   無線區域及個人網路/期末考/  無線網路第 7、8 章
   PMR/                     PMR 考題 20261201、20261204
 list/                      MIS 第 9～16 章選擇題筆記
 ```
@@ -109,7 +110,7 @@ list/                      MIS 第 9～16 章選擇題筆記
 ## 新增科目
 
 1. 把題庫放進 `asset/data/`，測驗頁放進 `page/`（大二放在 `page/y2/`）。
-2. 在 `index.html` 對應的區塊加入一張 `.card` 連到新頁面：大一放在 `#view-y1`；大二是「科目 → 考試」兩層，新的章節考題加在該科目的列表（`#view-y2-web`、`#view-y2-db`）；無線網路再分期中、期末，考題加在 `#view-y2-wlan-mid` 或 `#view-y2-wlan-final`（期末考目前是「準備中」的空白區塊，有題目後換成 `.cards`）。
+2. 在 `index.html` 對應的區塊加入一張 `.card` 連到新頁面：大一放在 `#view-y1`；大二是「科目 → 考試」兩層，新的章節考題加在該科目的列表（`#view-y2-web`、`#view-y2-db`）；無線網路再分期中、期末，考題加在 `#view-y2-wlan-mid` 或 `#view-y2-wlan-final`。
 3. 測驗頁的返回連結指向所屬的列表，例如 `../../index.html#y2-db`。
 4. 大二要新增科目時，在 `#view-y2` 加一張連到 `#y2-xxx` 的卡片，新增一個 `view-y2-xxx` 區塊，並在 `index.html` 底部的 `views` 加上這個 hash。
 
@@ -118,6 +119,26 @@ list/                      MIS 第 9～16 章選擇題筆記
 1. 原稿放進 `md/PMR/`，轉成 `asset/data/pmr_YYYYMMDD.json`（選擇題全題測驗格式）。排序題、配對題請改寫成四選一，並加上 `tip`（例如 `"排序題"`）；原稿正解若集中在同一個字母，記得打亂選項順序。
 2. 複製 `page/pmr/pmr_20261201.html` 為 `page/pmr/pmr_YYYYMMDD.html`，改掉 `<title>`、`<h1>`，以及 `<script>` 上的 `data-src` 與 `data-store`（例如 `pmr_YYYYMMDD_quiz_v1`）。
 3. 在 `index.html` 的 `#view-pmr` 加一張 `.card`，並更新首頁 PMR 卡片上的回數。
+
+### 擴充無線網路期末考題目（第 7、8 章）
+
+第 7、8 章的題目會陸續擴充，直接修改題庫 JSON 即可，測驗頁不用改：
+
+| 章節 | 題庫 | 測驗頁 |
+|---|---|---|
+| 第 7 章 水下感測網路 | `asset/data/wlan_ch7.json` | `page/y2/wlan_ch7.html` |
+| 第 8 章 無線體域網路 | `asset/data/wlan_ch8.json` | `page/y2/wlan_ch8.html` |
+
+1. 新題目加在 `choice` 陣列**最後面**，格式照現有題目；`key` 用 A～D（對應原稿的［1］～［4］），`topic` 是題目旁的主題標籤。
+
+   ```json
+   { "q": "題目文字？", "topic": "藍牙", "opts": ["選項一", "選項二", "選項三", "選項四"], "key": "B" }
+   ```
+
+2. 注意逗號：前一題的 `}` 後面要補逗號，最後一題後面不能有逗號。JSON 格式錯誤時，測驗頁會顯示「題庫載入失敗」。
+3. 作答紀錄是依題目位置存的：加在最後面不影響舊紀錄；若插在中間、刪題或調換順序，要把測驗頁 `<script>` 上的 `data-store` 改版（例如 `wlan_ch7_v1` → `wlan_ch7_v2`）。
+4. 測驗頁的題數會自動從 JSON 計算；首頁卡片上的題數（`index.html` 的 `#view-y2-wlan-final`、`#view-y2-wlan`、`#view-y2`）與本 README 的科目表格是寫死的文字，需要時再手動更新。
+5. 改了 JSON 後，`md/ 無線區域及個人網路/期末考/` 的原稿不會自動同步；之後若改從 md 重新產生 JSON，要先把新增的題目補回 md，否則會被蓋掉。
 
 ## 版本與更新日誌
 
