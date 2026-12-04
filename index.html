@@ -12,8 +12,8 @@
   <!-- 年級選擇 -->
   <div class="container view" id="view-grade">
     <h1>大學模擬考</h1>
-    <p class="subtitle_version">版本 v1.2.0</p>
-    <p class="subtitle_date">更新 2026/11/05</p>
+    <p class="subtitle_version">版本 v1.3.0</p>
+    <p class="subtitle_date">更新 2026/12/04</p>
     <div class="cards">
       <a class="card" href="#y1">
         <div class="card-icon grade1">一</div>
@@ -28,6 +28,39 @@
         <div class="card-body">
           <div class="card-title">大二</div>
           <div class="card-desc">Web 程式設計、資料庫、無線區域及個人網路</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="#pmr">
+        <div class="card-icon pmr">PMR</div>
+        <div class="card-body">
+          <div class="card-title">PMR考試</div>
+          <div class="card-desc">專案管理模擬考，共 2 回</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PMR考試（新增一回考題時在 .cards 裡加入 .card） -->
+  <div class="container view" id="view-pmr" hidden>
+    <a class="back-link" href="#">← 返回首頁</a>
+    <h1>PMR考試</h1>
+    <p class="subtitle">選擇一回考題開始測驗，題目全部必考</p>
+    <div class="cards">
+      <a class="card" href="./page/pmr/pmr_20261201.html">
+        <div class="card-icon pmr">1201</div>
+        <div class="card-body">
+          <div class="card-title">PMR 考題 20261201</div>
+          <div class="card-desc">選擇題 40 題（含排序、配對、判斷題改寫）</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="card" href="./page/pmr/pmr_20261204.html">
+        <div class="card-icon pmr">1204</div>
+        <div class="card-body">
+          <div class="card-title">PMR 考題 20261204</div>
+          <div class="card-desc">選擇題 40 題（含排序、配對、判斷題改寫）</div>
         </div>
         <span class="card-arrow">→</span>
       </a>
@@ -89,14 +122,14 @@
         </div>
         <span class="card-arrow">→</span>
       </a>
-      <!-- <a class="card" href="#y2-db">
+      <a class="card" href="#y2-db">
         <div class="card-icon db">DB</div>
         <div class="card-body">
           <div class="card-title">資料庫</div>
           <div class="card-desc">期中考 CH01 & 02</div>
         </div>
         <span class="card-arrow">→</span>
-      </a> -->
+      </a>
       <a class="card" href="#y2-wlan">
         <div class="card-icon wlan">Wi-Fi</div>
         <div class="card-body">
@@ -184,10 +217,11 @@
   </div>
 
   <script>
-    // 依網址 hash 切換畫面：(空) 年級選擇、#y1 大一、#y2 大二、#y2-xxx 大二各科目的考試列表
+    // 依網址 hash 切換畫面：(空) 首頁、#y1 大一、#y2 大二、#y2-xxx 大二各科目的考試列表、#pmr PMR考試
     const views = {
       '': 'view-grade', '#y1': 'view-y1', '#y2': 'view-y2',
       '#y2-web': 'view-y2-web', '#y2-db': 'view-y2-db', '#y2-wlan': 'view-y2-wlan',
+      '#pmr': 'view-pmr',
     };
 
     function showView() {
