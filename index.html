@@ -45,11 +45,44 @@
           </div>
           <span class="card-arrow">→</span>
         </a>
+        <a class="card" href="#cert">
+          <div class="card-icon cert">證</div>
+          <div class="card-body">
+            <div class="card-title">License Exam</div>
+            <div class="card-desc">PMR、PMP、CAPM</div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 證照（新增證照類別時在 .cards 裡加入 .card，並在底部 views 加上 hash） -->
+    <div class="container view" id="view-cert" hidden>
+      <a class="back-link" href="#">← 返回首頁</a>
+      <h1>證照</h1>
+      <p class="subtitle">選擇證照類別</p>
+      <div class="cards">
         <a class="card" href="#pmr">
           <div class="card-icon pmr">PMR</div>
           <div class="card-body">
-            <div class="card-title">PMR考試</div>
-            <div class="card-desc">專案管理模擬考，共 2 回</div>
+            <div class="card-title">PMR</div>
+            <div class="card-desc">專案管理核心能力國際認證</div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+        <a class="card" href="#capm">
+          <div class="card-icon capm">CAPM</div>
+          <div class="card-body">
+            <div class="card-title">CAPM</div>
+            <div class="card-desc">助理專案管理師，題目準備中</div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+        <a class="card" href="#pmp">
+          <div class="card-icon pmp">PMP</div>
+          <div class="card-body">
+            <div class="card-title">PMP</div>
+            <div class="card-desc">國際專案管理師，題目準備中</div>
           </div>
           <span class="card-arrow">→</span>
         </a>
@@ -66,11 +99,33 @@
       </ol>
     </div>
 
+    <!-- 證照／PMP（有題目後把 .empty 換成 .cards） -->
+    <div class="container view" id="view-pmp" hidden>
+      <a class="back-link" href="#cert">← 返回證照</a>
+      <h1>PMP</h1>
+      <p class="subtitle">國際專案管理師（Project Management Professional）</p>
+      <div class="empty">
+        <div class="empty-icon">📝</div>
+        <div class="empty-text">PMP 題目準備中，敬請期待</div>
+      </div>
+    </div>
+
+    <!-- 證照／CAPM（有題目後把 .empty 換成 .cards） -->
+    <div class="container view" id="view-capm" hidden>
+      <a class="back-link" href="#cert">← 返回證照</a>
+      <h1>CAPM</h1>
+      <p class="subtitle">助理專案管理師（Certified Associate in Project Management）</p>
+      <div class="empty">
+        <div class="empty-icon">📝</div>
+        <div class="empty-text">CAPM 題目準備中，敬請期待</div>
+      </div>
+    </div>
+
     <!-- PMR考試（新增一回考題時在 .cards 裡加入 .card） -->
     <div class="container view" id="view-pmr" hidden>
-      <a class="back-link" href="#">← 返回首頁</a>
-      <h1>PMR考試</h1>
-      <p class="subtitle">選擇一回考題開始測驗，題目全部必考</p>
+      <a class="back-link" href="#cert">← 返回證照</a>
+      <h1>PMR</h1>
+      <p class="subtitle">Project Management Ready（專案管理核心能力國際認證）</p>
       <div class="cards">
         <a class="card" href="./page/pmr/pmr_20261201.html">
           <div class="card-icon pmr">1201</div>
@@ -311,7 +366,7 @@
     </div>
 
     <script>
-      // 依網址 hash 切換畫面：(空) 首頁、#y1 大一、#y2 大二、#y2-xxx 大二各科目的考試列表、#pmr PMR考試、#changelog 更新日誌
+      // 依網址 hash 切換畫面：(空) 首頁、#y1 大一、#y2 大二、#y2-xxx 大二各科目的考試列表、#cert 證照、#pmr PMR考試（證照底下）、#changelog 更新日誌
       const views = {
         '': 'view-grade',
         '#y1': 'view-y1',
@@ -321,6 +376,9 @@
         '#y2-wlan': 'view-y2-wlan',
         '#y2-wlan-mid': 'view-y2-wlan-mid',
         '#y2-wlan-final': 'view-y2-wlan-final',
+        '#cert': 'view-cert',
+        '#pmp': 'view-pmp',
+        '#capm': 'view-capm',
         '#pmr': 'view-pmr',
         '#changelog': 'view-changelog',
       };

@@ -1,6 +1,6 @@
 # University Testing System 大學模擬考
 
-用來準備大學課程考試與 PMR 專案管理考試的線上模擬考網站。先選年級（或 PMR考試）、再選科目，就能在瀏覽器上作答、對答案、看詳解。
+用來準備大學課程考試與專案管理證照（PMR、PMP、CAPM）的線上模擬考網站。先選年級（或證照）、再選科目，就能在瀏覽器上作答、對答案、看詳解。
 
 純前端靜態網站（HTML + CSS + 原生 JavaScript），不需要框架、建置工具或後端；題庫以 JSON 存放，新增題目不用改程式。
 
@@ -23,7 +23,15 @@
 | 資料庫（CH01 & 02） | 期中考問答題 7 題（第 5 題含 a～g 小題） | 寫完逐題對答案，不計分 |
 | 無線區域及個人網路 | 期中考：第 2 章 49 題、第 2.1 章 34 題、第 3 章 53 題，共 136 題；期末考：第 7 章 38 題、第 8 章 40 題，共 78 題 | 期中考可分章或全部章節，期末考分章；題目全部必考 |
 
-### PMR考試
+### 證照
+
+| 證照 | 狀態 |
+|---|---|
+| PMR考試 | 已有 2 回 |
+| PMP（國際專案管理師） | 題目準備中 |
+| CAPM（助理專案管理師） | 題目準備中 |
+
+#### PMR考試
 
 | 考試 | 題庫 | 出題方式 |
 |---|---|---|
@@ -45,6 +53,7 @@
   - 支援深色模式
 - **資料庫**：問答題，在每題下方寫答案，按「對答案」就在下方顯示參考答案；也可一次全部對答案。不計分，作答內容自動存在瀏覽器。
 
+- **證照**：首頁「證照」底下依證照分類（PMR考試、PMP、CAPM），PMP、CAPM 之後補題目。
 - **更新日誌**：首頁「更新日誌」依版本列出每次新增、改進、修正的內容。
 
 ## 本機執行
@@ -60,7 +69,7 @@ python3 -m http.server
 ## 目錄結構
 
 ```
-index.html                 首頁：選擇年級 → 選擇科目（#y1 大一、#y2 大二、#y2-web／#y2-db／#y2-wlan 大二各科目的考試列表（#y2-wlan 再分 #y2-wlan-mid 期中考、#y2-wlan-final 期末考）、#pmr PMR考試、#changelog 更新日誌）
+index.html                 首頁：選擇年級 → 選擇科目（#y1 大一、#y2 大二、#y2-web／#y2-db／#y2-wlan 大二各科目的考試列表（#y2-wlan 再分 #y2-wlan-mid 期中考、#y2-wlan-final 期末考）、#cert 證照、#pmr PMR考試、#pmp PMP、#capm CAPM（皆在證照底下，PMP、CAPM 目前為「題目準備中」）、#changelog 更新日誌）
 page/
   mis/mis_testing.html     大一 MIS 測驗
   enlish/                  大一英文測驗（3 份）
@@ -118,7 +127,9 @@ list/                      MIS 第 9～16 章選擇題筆記
 
 1. 原稿放進 `md/PMR/`，轉成 `asset/data/pmr_YYYYMMDD.json`（選擇題全題測驗格式）。排序題、配對題請改寫成四選一，並加上 `tip`（例如 `"排序題"`）；原稿正解若集中在同一個字母，記得打亂選項順序。
 2. 複製 `page/pmr/pmr_20261201.html` 為 `page/pmr/pmr_YYYYMMDD.html`，改掉 `<title>`、`<h1>`，以及 `<script>` 上的 `data-src` 與 `data-store`（例如 `pmr_YYYYMMDD_quiz_v1`）。
-3. 在 `index.html` 的 `#view-pmr` 加一張 `.card`，並更新首頁 PMR 卡片上的回數。
+3. 在 `index.html` 的 `#view-pmr` 加一張 `.card`，並更新 `#view-cert` 裡 PMR 卡片上的回數。
+
+新增其他證照類別時，在 `#view-cert` 加一張 `.card` 連到新的 `#xxx`，並比照 `#view-pmr` 新增一個區塊（返回連結指向 `#cert`），再把 hash 加到 `index.html` 底部的 `views`。
 
 ### 擴充無線網路期末考題目（第 7、8 章）
 
